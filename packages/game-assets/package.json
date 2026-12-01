@@ -1,0 +1,70 @@
+{
+  "name": "@tgaming/game-assets",
+  "version": "1.0.0",
+  "description": "Game assets: models, textures, animations, audio - optimized for all platforms",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./models": {
+      "import": "./dist/models/index.js",
+      "types": "./dist/models/index.d.ts"
+    },
+    "./textures": {
+      "import": "./dist/textures/index.js",
+      "types": "./dist/textures/index.d.ts"
+    },
+    "./animations": {
+      "import": "./dist/animations/index.js",
+      "types": "./dist/animations/index.d.ts"
+    },
+    "./audio": {
+      "import": "./dist/audio/index.js",
+      "types": "./dist/audio/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup && node scripts/optimize-assets.js",
+    "build:watch": "tsup --watch",
+    "dev": "tsup --watch",
+    "optimize": "node scripts/optimize-assets.js",
+    "optimize:web": "node scripts/optimize-assets.js --platform=web",
+    "optimize:mobile": "node scripts/optimize-assets.js --platform=mobile",
+    "optimize:console": "node scripts/optimize-assets.js --platform=console",
+    "optimize:vr": "node scripts/optimize-assets.js --platform=vr",
+    "lint": "eslint src --ext ts",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "three": "catalog:",
+    "gltf-transform": "^3.10.0",
+    "sharp": "^0.33.0",
+    "valibot": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "tsup": "catalog:",
+    "vitest": "catalog:",
+    "@types/node": "^20.11.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@tgaming/tsconfig": "workspace:*"
+  },
+  "tsup": {
+    "entry": ["src/index.ts"],
+    "format": ["esm"],
+    "dts": true,
+    "splitting": false,
+    "sourcemap": true,
+    "clean": true,
+    "target": "es2022",
+    "platform": "neutral"
+  }
+}

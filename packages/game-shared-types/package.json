@@ -1,0 +1,56 @@
+{
+  "name": "@tgaming/game-shared-types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for cross-platform game development",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./platforms": {
+      "import": "./dist/platforms.js",
+      "types": "./dist/platforms.d.ts"
+    },
+    "./network": {
+      "import": "./dist/network.js",
+      "types": "./dist/network.d.ts"
+    },
+    "./gameplay": {
+      "import": "./dist/gameplay.js",
+      "types": "./dist/gameplay.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "build:watch": "tsup --watch",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "lint": "eslint src --ext ts",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "tsup": "catalog:",
+    "vitest": "catalog:",
+    "valibot": "catalog:",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@tgaming/tsconfig": "workspace:*"
+  },
+  "tsup": {
+    "entry": ["src/index.ts"],
+    "format": ["esm"],
+    "dts": true,
+    "splitting": false,
+    "sourcemap": true,
+    "clean": true,
+    "target": "es2022",
+    "platform": "neutral"
+  }
+}

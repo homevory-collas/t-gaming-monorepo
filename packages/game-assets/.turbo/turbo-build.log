@@ -1,0 +1,3 @@
+$ tsc --build
+sh: tsc: command not found
+[ELIFECYCLE] Command failed with exit code 127.

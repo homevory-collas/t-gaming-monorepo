@@ -1,0 +1,48 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["**/.env.*", "tsconfig*.json"],
+  "globalEnv": [
+    "DATABASE_URL",
+    "REDIS_URL",
+    "AZURE_STORAGE_CONNECTION_STRING",
+    "AZURE_KEY_VAULT_URL",
+    "AZURE_EVENTHUBS_CONNECTION_STRING",
+    "JWT_SECRET",
+    "OPENAI_API_KEY",
+    "GAME_ENV"
+  ],
+  "pipeline": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist", "build", ".next", "out"],
+      "env": ["NODE_ENV", "AZURE_"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "outputs": ["coverage"]
+    },
+    "lint": {
+      "dependsOn": ["^build"]
+    },
+    "clean": {
+      "cache": false
+    },
+    "game:build": {
+      "dependsOn": ["^build"],
+      "outputs": ["apps/game-client/dist/**", "apps/game-server/dist/**", "packages/game-*/dist/**"],
+      "env": ["NODE_ENV", "GAME_ENV"]
+    },
+    "game:dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "game:test": {
+      "dependsOn": ["game:build"],
+      "outputs": ["coverage/**"]
+    }
+  }
+}

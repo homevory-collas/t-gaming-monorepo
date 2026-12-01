@@ -1,0 +1,121 @@
+{
+  "name": "@tgaming/game-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:windows": "npm run build && electron-builder --win --x64",
+    "build:mac": "npm run build && electron-builder --mac --arm64 --x64",
+    "build:linux": "npm run build && electron-builder --linux --x64",
+    "build:web": "npm run build && cp -r dist/* builds/web/",
+    "build:webgl": "npm run build && vite build --mode webgl",
+    "build:webgpu": "npm run build && vite build --mode webgpu",
+    "build:visionpro": "npm run build && xcodebuild -project builds/visionpro/TheNinthSky.xcodeproj",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist node_modules/.vite"
+  },
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "three": "catalog:",
+    "@react-three/fiber": "catalog:",
+    "@react-three/drei": "catalog:",
+    "@react-three/rapier": "catalog:",
+    "@react-three/xr": "catalog:",
+    "zustand": "catalog:",
+    "valibot": "catalog:",
+    "socket.io-client": "catalog:",
+    "colyseus.js": "catalog:",
+    "@tgaming/game-core": "workspace:*",
+    "@tgaming/game-shared-types": "workspace:*",
+    "@tgaming/game-assets": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@types/three": "catalog:",
+    "@vitejs/plugin-react": "^4.2.0",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-pwa": "^0.19.0",
+    "vite-plugin-wasm": "^3.3.0",
+    "vite-plugin-top-level-await": "^1.4.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "vitest": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@tgaming/tsconfig": "workspace:*"
+  },
+  "build": {
+    "appId": "com.tgaming.ninthsky",
+    "productName": "The Ninth Sky",
+    "directories": {
+      "output": "builds/electron",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "assets/icons/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "icon": "assets/icons/icon.icns",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "category": "public.app-category.games"
+    },
+    "linux": {
+      "target": ["AppImage", "deb", "rpm"],
+      "icon": "assets/icons",
+      "category": "Game",
+      "maintainer": "TGaming <dev@tgaming.com>",
+      "desktop": {
+        "Name": "The Ninth Sky",
+        "Comment": "Multi-platform 3D Action Game",
+        "Categories": "Game;"
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "The Ninth Sky"
+    },
+    "dmg": {
+      "contents": [
+        { "x": 130, "y": 220, "type": "link", "path": "/Applications" },
+        { "x": 410, "y": 220, "type": "file" }
+      ],
+      "window": { "width": 540, "height": 380 }
+    }
+  },
+  "browserslist": [
+    "last 2 versions",
+    "not dead",
+    "not op_mini all"
+  ]
+}
